@@ -6,3 +6,7 @@
 
 # Node (server host)
 server/node_modules/
+
+# Personal agent settings
+CLAUDE.local.md
+.claude/settings.local.json
