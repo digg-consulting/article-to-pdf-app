@@ -107,6 +107,16 @@ export async function generatePdf(rawUrl, cookies) {
     await page
       .waitForFunction(
         () => {
+          const og = document.querySelector('meta[property="og:site_name"]');
+          const title = document.title || "";
+          return Boolean(og?.content?.trim()) || /\sby\s/i.test(title);
+        },
+        { timeout: 10_000 }
+      )
+      .catch(() => {});
+    await page
+      .waitForFunction(
+        () => {
           const imgs = [...document.querySelectorAll("img")];
           if (!imgs.length) return true;
           return imgs.every((img) => img.complete && img.naturalWidth > 0);
